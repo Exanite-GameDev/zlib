@@ -150,9 +150,14 @@ set(ZLIB_SRCS
     zutil.c)
 
 if(WIN32)
-    set(zlib_static_suffix "s")
+    set(zlib_static_suffix "static")
     set(CMAKE_DEBUG_POSTFIX "d")
 endif(WIN32)
+
+set(zlib_base_name "z")
+if(WIN32)
+    set(zlib_base_name "zlib")
+endif()
 
 if(ZLIB_BUILD_SHARED)
     add_library(
@@ -183,7 +188,7 @@ if(ZLIB_BUILD_SHARED)
         zlib
         PROPERTIES DEFINE_SYMBOL ZLIB_DLL
                    EXPORT_NAME ZLIB
-                   OUTPUT_NAME z)
+                   OUTPUT_NAME ${zlib_base_name})
     if(UNIX
         AND NOT APPLE
         AND NOT (CMAKE_SYSTEM_NAME STREQUAL AIX)
@@ -219,7 +224,7 @@ if(ZLIB_BUILD_STATIC)
         PUBLIC $<$<BOOL:${HAVE_OFF64_T}>:_LARGEFILE64_SOURCE=1>)
     set_target_properties(
         zlibstatic PROPERTIES EXPORT_NAME ZLIBSTATIC OUTPUT_NAME
-                                                     z${zlib_static_suffix})
+                                                     ${zlib_base_name}${zlib_static_suffix})
 endif(ZLIB_BUILD_STATIC)
 
 if(ZLIB_INSTALL)
